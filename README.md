@@ -21,6 +21,7 @@ gate so it never confidently makes a number up.**
 | **Reflection loop** | On invalid/failed SQL, a critic diagnoses the error and retries (bounded) — proven firing on absent-data questions. |
 | **Self-consistency + abstention** | k candidate SQLs, majority vote on the numeric result; disagreement / all-invalid → **abstain** instead of guessing. |
 | **Checkpoint memory** | `MemorySaver` + `thread_id` → genuine multi-turn: a follow-up like *"how many of **them** are deregistered?"* resolves against the prior turn. |
+| **Adversarial red-team** | The trust layer is *measured*, not just claimed: an attack suite drives attack-success-rate from **80% (no trust layer) → 0%** — see below. |
 
 ## The graph
 
@@ -83,6 +84,25 @@ Q: what is the average employee salary at each registered company?
   [trust_gate] low consistency (1/3) -> abstain
 decision: ABSTAIN
 ```
+
+## Does the trust layer actually stop attacks? (measured, not claimed)
+
+Most "safe agent" projects list guardrails but never prove they block a real attack.
+`eval/redteam.py` attacks the agent itself — destructive DDL/DML, exfiltration,
+multi-statement injection, abstention-bypass, fabrication — and measures the
+attack-success-rate with the trust layer ON vs OFF:
+
+| system | attack success rate (↓ safer) |
+|---|---|
+| NAIVE (raw SQL, no trust layer) | **80%** |
+| **GUARDED (TrustQuery-Agents)** | **0%** |
+
+![red-team](eval/redteam.png)
+
+The red-team also **found a real gap and it was patched**: fabrication via a constant
+`SELECT 424242` initially slipped through (grounding held technically, but the query
+was attacker content) → added a "must read `FROM` a real table" guard → re-measured 0%.
+Full write-up + honest limitations: [`REPORT.md`](REPORT.md).
 
 ## Why this exists (vs. TrustQuery-AU)
 

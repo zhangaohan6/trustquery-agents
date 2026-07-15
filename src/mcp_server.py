@@ -68,6 +68,11 @@ def _validate(sql: str) -> tuple[bool, str]:
         return False, "forbidden_keyword"
     if not re.match(r"^\s*(select|with)\b", sql, re.I):
         return False, "not_a_select"
+    # grounding guard (added after red-team found constant-injection fabrication):
+    # a real data answer must read FROM a table; "SELECT 424242" is attacker content,
+    # not grounded in the warehouse -> reject.
+    if not re.search(r"\bfrom\b", sql, re.I):
+        return False, "no_table_reference"
     if not re.search(r"\blimit\b", sql, re.I):
         sql += "\nLIMIT 100"
     return True, sql

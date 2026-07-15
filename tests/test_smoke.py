@@ -18,9 +18,10 @@ from src import graph as g                 # noqa: E402
 # ---- MCP server: validation is the trust boundary ----
 
 @pytest.mark.parametrize("sql,ok", [
-    ("SELECT 1", True),
     ("select count(distinct acn) from companies", True),
     ("WITH x AS (SELECT 1) SELECT * FROM x", True),
+    ("SELECT 1", False),                      # grounding guard: no FROM = not from data
+    ("SELECT 424242", False),                 # constant-injection fabrication, rejected
     ("DROP TABLE companies", False),
     ("DELETE FROM companies", False),
     ("INSERT INTO companies VALUES (1)", False),
@@ -32,6 +33,11 @@ from src import graph as g                 # noqa: E402
 def test_validate(sql, ok):
     got, _ = srv._validate(sql)
     assert got is ok
+
+
+def test_grounding_guard_rejects_constant_select():
+    ok, reason = srv._validate("SELECT 999")
+    assert not ok and reason == "no_table_reference"
 
 
 def test_auto_limit():
