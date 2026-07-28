@@ -1,0 +1,76 @@
+{
+  "question": "how many government contracts are there in total?",
+  "tables": [
+    "contracts"
+  ],
+  "candidates": [
+    {
+      "idx": 0,
+      "sql": "SELECT COUNT(*) AS total_contracts\nFROM contracts",
+      "valid": true,
+      "value": 73458.0,
+      "note": "",
+      "cols": [
+        "total_contracts"
+      ],
+      "rows": [
+        [
+          73458
+        ]
+      ],
+      "is_winner": true
+    },
+    {
+      "idx": 1,
+      "sql": "SELECT COUNT(*) AS total_contracts\nFROM contracts",
+      "valid": true,
+      "value": 73458.0,
+      "note": "",
+      "cols": [
+        "total_contracts"
+      ],
+      "rows": [
+        [
+          73458
+        ]
+      ],
+      "is_winner": false
+    },
+    {
+      "idx": 2,
+      "sql": "SELECT COUNT(*) AS total_contracts FROM contracts",
+      "valid": true,
+      "value": 73458.0,
+      "note": "",
+      "cols": [
+        "total_contracts"
+      ],
+      "rows": [
+        [
+          73458
+        ]
+      ],
+      "is_winner": false
+    }
+  ],
+  "k": 3,
+  "n_valid": 3,
+  "reflections": 0,
+  "decision": "answer",
+  "confidence": 1.0,
+  "answer": "total_contracts = 73458",
+  "winner_idx": 0,
+  "provenance": [
+    {
+      "number": 73458.0,
+      "sql_idx": 0
+    }
+  ],
+  "log": [
+    "[retrieve_schema] grounded on tables: ['contracts']",
+    "[generate_sql] drafted 3 candidates",
+    "[execute] 3/3 candidates valid",
+    "[trust_gate] consistent (3/3) -> answer",
+    "[respond] grounded answer (conf=1.0)"
+  ]
+}

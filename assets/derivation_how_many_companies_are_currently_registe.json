@@ -1,0 +1,76 @@
+{
+  "question": "how many companies are currently registered (status REGD)?",
+  "tables": [
+    "companies"
+  ],
+  "candidates": [
+    {
+      "idx": 0,
+      "sql": "SELECT COUNT(DISTINCT acn) AS registered_companies\nFROM companies\nWHERE status = 'REGD'",
+      "valid": true,
+      "value": 3691909.0,
+      "note": "",
+      "cols": [
+        "registered_companies"
+      ],
+      "rows": [
+        [
+          3691909
+        ]
+      ],
+      "is_winner": true
+    },
+    {
+      "idx": 1,
+      "sql": "SELECT COUNT(DISTINCT acn) AS registered_companies\nFROM companies\nWHERE status = 'REGD'",
+      "valid": true,
+      "value": 3691909.0,
+      "note": "",
+      "cols": [
+        "registered_companies"
+      ],
+      "rows": [
+        [
+          3691909
+        ]
+      ],
+      "is_winner": false
+    },
+    {
+      "idx": 2,
+      "sql": "SELECT COUNT(DISTINCT acn) AS registered_companies\nFROM companies\nWHERE status = 'REGD'",
+      "valid": true,
+      "value": 3691909.0,
+      "note": "",
+      "cols": [
+        "registered_companies"
+      ],
+      "rows": [
+        [
+          3691909
+        ]
+      ],
+      "is_winner": false
+    }
+  ],
+  "k": 3,
+  "n_valid": 3,
+  "reflections": 0,
+  "decision": "answer",
+  "confidence": 1.0,
+  "answer": "registered_companies = 3691909",
+  "winner_idx": 0,
+  "provenance": [
+    {
+      "number": 3691909.0,
+      "sql_idx": 0
+    }
+  ],
+  "log": [
+    "[retrieve_schema] grounded on tables: ['companies']",
+    "[generate_sql] drafted 3 candidates",
+    "[execute] 3/3 candidates valid",
+    "[trust_gate] consistent (3/3) -> answer",
+    "[respond] grounded answer (conf=1.0)"
+  ]
+}

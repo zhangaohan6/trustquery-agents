@@ -109,8 +109,13 @@ def _first_num(rows):
 # ------------------------- agents (nodes) -------------------------
 
 async def _mcp_tools():
+    # Pass the parent environment through to the stdio subprocess. The MCP python
+    # SDK otherwise launches the server with a *scrubbed* environment, so custom
+    # vars like TRUSTQUERY_DB (which points the warehouse at a non-default path)
+    # would be dropped and the server would fail to open the database.
     client = MultiServerMCPClient(
-        {"warehouse": {"command": sys.executable, "args": [SERVER], "transport": "stdio"}})
+        {"warehouse": {"command": sys.executable, "args": [SERVER],
+                       "transport": "stdio", "env": dict(os.environ)}})
     return await client.get_tools()
 
 

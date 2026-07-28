@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<title>TrustQuery 推导链 · how many government contracts are there </title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+ body{font-family:-apple-system,'PingFang SC',sans-serif;max-width:1080px;margin:24px auto;padding:0 20px;color:#1a1a1a}
+ h1{font-size:20px} h2{font-size:15px;margin-top:28px}
+ .q{background:#eef3fb;border-left:4px solid #2f5fb0;padding:10px 14px;border-radius:6px}
+ .ans{background:#e7f5ec;border-left:4px solid #1f8a4c;padding:10px 14px;border-radius:6px;white-space:pre-wrap}
+ pre{background:#0f1622;color:#d6e2f0;padding:10px;border-radius:6px;overflow:auto;font-size:12.5px}
+ details{margin:6px 0} summary{cursor:pointer;font-weight:600}
+ table{border-collapse:collapse;margin-top:8px} td,th{border:1px solid #ccc;padding:6px 12px;text-align:left}
+ .foot{color:#6b6b6b;font-size:12px;margin-top:24px}
+</style></head><body>
+<h1>TrustQuery 推导链 · 答案是怎么推导出来的</h1>
+<p class="q"><b>用户问题：</b>how many government contracts are there in total?</p>
+<h2>推导链关系图</h2>
+<pre class="mermaid">flowchart TD
+  Q["① 用户问题<br/>how many government contracts are there in total?"]
+  P["② 拆解/Plan · agentic-RAG<br/>命中表: contracts"]
+  G["③ 生成多路 SQL<br/>K=3 候选 · 反思 0 次"]
+  E["④ 只读执行+校验 · MCP<br/>3/3 有效"]
+  V["⑤ 交叉验证/信任门<br/>3/3 一致 → 置信 1.00"]
+  A["⑥ 最终答案<br/>total_contracts = 73458"]
+  C0["SQL#1 → 73458.0 ✓胜出"]
+  C1["SQL#2 → 73458.0 ✓有效"]
+  C2["SQL#3 → 73458.0 ✓有效"]
+  Q --> P
+  P --> G
+  G --> E
+  E --> V
+  V --> A
+  G -.-> C0
+  C0 -.-> E
+  G -.-> C1
+  C1 -.-> E
+  G -.-> C2
+  C2 -.-> E
+  A == "数字 73,458 来源" ==> C0
+  classDef win fill:#e7f5ec,stroke:#1f8a4c,stroke-width:2px;
+  classDef bad fill:#fbeceb,stroke:#b5372f;
+  class C0 win;
+  class A win;</pre>
+<h2>最终结果</h2>
+<p class="ans">total_contracts = 73458</p>
+<h2>每个数字来自哪条 SQL（可回溯）</h2>
+<table><tr><th>答案中的数字</th><th>来源</th></tr><tr><td>73,458</td><td>SQL #1</td></tr></table>
+<h2>候选 SQL 原文（可折叠）</h2>
+<details open><summary>候选 SQL #1 — 取数 = 73458.0 · 胜出(被采纳)</summary><pre>SELECT COUNT(*) AS total_contracts
+FROM contracts</pre></details><details ><summary>候选 SQL #2 — 取数 = 73458.0</summary><pre>SELECT COUNT(*) AS total_contracts
+FROM contracts</pre></details><details ><summary>候选 SQL #3 — 取数 = 73458.0</summary><pre>SELECT COUNT(*) AS total_contracts FROM contracts</pre></details>
+<h2>Agent 执行 trace（真实运行日志）</h2>
+<pre>[retrieve_schema] grounded on tables: ['contracts']<br/>[generate_sql] drafted 3 candidates<br/>[execute] 3/3 candidates valid<br/>[trust_gate] consistent (3/3) -> answer<br/>[respond] grounded answer (conf=1.0)</pre>
+<p class="foot">生成方式：真实一次查询跑过 LangGraph 多 Agent 管线，trace 直接读自图最终 state；数字均来自已执行的 SQL，非 mock。决策=answer，置信=1.0。</p>
+<script>mermaid.initialize({startOnLoad:true,theme:'neutral'});</script>
+</body></html>

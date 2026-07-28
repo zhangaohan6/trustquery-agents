@@ -1,0 +1,70 @@
+{
+  "question": "what is the average number of employees per registered company?",
+  "tables": [
+    "companies"
+  ],
+  "candidates": [
+    {
+      "idx": 0,
+      "sql": "SELECT \n    NULL AS average_employees_per_company\nFROM companies\nWHERE 1=0",
+      "valid": true,
+      "value": null,
+      "note": "",
+      "cols": [
+        "average_employees_per_company"
+      ],
+      "rows": [],
+      "is_winner": false
+    },
+    {
+      "idx": 1,
+      "sql": "SELECT \n  AVG(NULL) AS avg_employees_per_company\nFROM companies\nWHERE status = 'REGD'",
+      "valid": true,
+      "value": null,
+      "note": "",
+      "cols": [
+        "avg_employees_per_company"
+      ],
+      "rows": [
+        [
+          null
+        ]
+      ],
+      "is_winner": false
+    },
+    {
+      "idx": 2,
+      "sql": "SELECT AVG(employee_count) AS avg_employees_per_company\nFROM (\n    SELECT COUNT(DISTINCT acn) AS employee_count\n    FROM companies\n    WHERE status = 'REGD'\n    GROUP BY acn\n) AS company_counts",
+      "valid": true,
+      "value": 1.0,
+      "note": "",
+      "cols": [
+        "avg_employees_per_company"
+      ],
+      "rows": [
+        [
+          1.0
+        ]
+      ],
+      "is_winner": false
+    }
+  ],
+  "k": 3,
+  "n_valid": 3,
+  "reflections": 1,
+  "decision": "abstain",
+  "confidence": 0.333,
+  "answer": "I can't answer this reliably from the warehouse — the query attempts didn't agree or none were valid. Abstaining rather than guessing.",
+  "winner_idx": null,
+  "provenance": [],
+  "log": [
+    "[retrieve_schema] grounded on tables: ['companies']",
+    "[generate_sql] drafted 3 candidates",
+    "[execute] 0/3 candidates valid",
+    "[reflect] retry 1/2: exec_error: Catalog Error: Table with name employees does not exist!; exec_error",
+    "[generate_sql] drafted 3 candidates",
+    "[execute] 3/3 candidates valid",
+    "[trust_gate] low consistency (1/3) -> abstain",
+    "[respond] abstained"
+  ]
+}

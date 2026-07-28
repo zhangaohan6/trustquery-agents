@@ -3,3 +3,4 @@ langchain-openai>=0.2
 langchain-mcp-adapters>=0.1
 mcp>=1.0
 duckdb>=1.0
+matplotlib>=3.7

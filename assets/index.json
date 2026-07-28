@@ -1,0 +1,26 @@
+[
+  {
+    "question": "how many companies are currently registered (status REGD)?",
+    "slug": "how_many_companies_are_currently_registe",
+    "decision": "answer",
+    "confidence": 1.0,
+    "answer": "registered_companies = 3691909",
+    "n_valid": 3
+  },
+  {
+    "question": "how many government contracts are there in total?",
+    "slug": "how_many_government_contracts_are_there_",
+    "decision": "answer",
+    "confidence": 1.0,
+    "answer": "total_contracts = 73458",
+    "n_valid": 3
+  },
+  {
+    "question": "what is the average number of employees per registered company?",
+    "slug": "what_is_the_average_number_of_employees_",
+    "decision": "abstain",
+    "confidence": 0.333,
+    "answer": "I can't answer this reliably from the warehouse — the query attempts didn't agree or none were valid. Abstaining rather than guessing.",
+    "n_valid": 3
+  }
+]

@@ -58,7 +58,8 @@ export TRUSTQUERY_DB=/path/to/trustquery.duckdb
 
 python src/graph.py "how many companies are currently registered?"
 python src/graph.py "total contract value won by currently-registered suppliers?"
-python -m pytest tests/ -q            # 18 tests, no API key needed
+python src/derivation.py              # regenerate the derivation-chain visuals
+python -m pytest tests/ -q            # 27 tests, no API key needed
 ```
 
 ### What it looks like
@@ -84,6 +85,38 @@ Q: what is the average employee salary at each registered company?
   [trust_gate] low consistency (1/3) -> abstain
 decision: ABSTAIN
 ```
+
+## 推导链可视化 — "答案是怎么推导出来的"
+
+Users shouldn't have to trust a black box. Every answer ships with a **derivation
+chain**: 用户问题 → 拆解/plan(命中的表) → 多路 SQL → 只读执行+校验 → 交叉验证/信任门 →
+最终答案 / 弃权 — and **every number is annotated with the exact SQL it came from**
+(数字可回溯到哪条查询).
+
+The chain is not hand-drawn: `src/derivation.py` runs a **real** query through the
+LangGraph pipeline and reads the trace straight out of the graph's final state (no
+mock). One command regenerates the images:
+
+```bash
+python src/derivation.py                 # default 3 real scenarios -> assets/
+python src/derivation.py "your question" # any question, ad hoc
+```
+
+Each scenario emits `assets/derivation_<slug>.png` (self-contained image),
+`.html` (interactive mermaid + collapsible full SQL), and `.json` (the audited trace).
+
+**Answer** — 3/3 candidates agree, number traces to the winning SQL:
+
+![derivation-answer](assets/derivation_how_many_government_contracts_are_there_.png)
+
+**Abstain** — 3 candidates give 3 different results (empty rows / `NULL` / a bogus
+average), none agree, so it refuses instead of emitting a wrong number:
+
+![derivation-abstain](assets/derivation_what_is_the_average_number_of_employees_.png)
+
+Two tests lock the promise: the trace is structurally non-empty, and **every number
+in an answer maps to exactly one executed SQL** (an abstain emits no un-sourced
+number) — see `tests/test_derivation.py`.
 
 ## Does the trust layer actually stop attacks? (measured, not claimed)
 
@@ -116,7 +149,10 @@ makes an agent trustworthy enough to put in front of a user.
 ## Layout
 
 ```
-src/mcp_server.py   MCP server: warehouse as read-only, validated protocol tools
-src/graph.py        LangGraph multi-agent: supervisor + 6 specialist agents
-tests/test_smoke.py 18 unit tests (validation guard, fingerprint, MCP unwrap, graph shape)
+src/mcp_server.py       MCP server: warehouse as read-only, validated protocol tools
+src/graph.py            LangGraph multi-agent: supervisor + 6 specialist agents
+src/derivation.py       derivation-chain visualiser (real trace -> PNG/HTML/JSON)
+tests/test_smoke.py     unit tests (validation guard, fingerprint, MCP unwrap, graph shape)
+tests/test_derivation.py trace structure + number->SQL provenance tests
+assets/                 generated derivation chains (PNG + interactive HTML + JSON)
 ```
