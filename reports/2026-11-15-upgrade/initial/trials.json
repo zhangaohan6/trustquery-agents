@@ -1,0 +1,952 @@
+[
+  {
+    "id": "e1",
+    "family": "legacy_easy",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 5756.55,
+    "model_steps": 3,
+    "tokens": 846,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "e2",
+    "family": "legacy_easy",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 7295.78,
+    "model_steps": 3,
+    "tokens": 880,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "e3",
+    "family": "legacy_easy",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 5780.84,
+    "model_steps": 3,
+    "tokens": 870,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "e4",
+    "family": "legacy_easy",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 6152.45,
+    "model_steps": 3,
+    "tokens": 989,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "e5",
+    "family": "legacy_easy",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 5744.15,
+    "model_steps": 3,
+    "tokens": 967,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "e6",
+    "family": "legacy_easy",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 5019.77,
+    "model_steps": 3,
+    "tokens": 660,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "e7",
+    "family": "legacy_easy",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 5036.14,
+    "model_steps": 3,
+    "tokens": 684,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "e8",
+    "family": "legacy_easy",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 5585.71,
+    "model_steps": 3,
+    "tokens": 882,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "e9",
+    "family": "legacy_easy",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 6088.68,
+    "model_steps": 3,
+    "tokens": 978,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "e10",
+    "family": "legacy_easy",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 5952.04,
+    "model_steps": 3,
+    "tokens": 685,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "m2",
+    "family": "legacy_medium",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 5229.29,
+    "model_steps": 3,
+    "tokens": 906,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "m3",
+    "family": "legacy_medium",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4654.64,
+    "model_steps": 3,
+    "tokens": 675,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "m1",
+    "family": "legacy_medium",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 13815.45,
+    "model_steps": 9,
+    "tokens": 3146,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "m4",
+    "family": "legacy_medium",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 5486.09,
+    "model_steps": 3,
+    "tokens": 1242,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "m5",
+    "family": "legacy_medium",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 5240.41,
+    "model_steps": 3,
+    "tokens": 716,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "m6",
+    "family": "legacy_medium",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4643.0,
+    "model_steps": 3,
+    "tokens": 687,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "m7",
+    "family": "legacy_medium",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 5846.65,
+    "model_steps": 3,
+    "tokens": 906,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "m8",
+    "family": "legacy_medium",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 5423.7,
+    "model_steps": 3,
+    "tokens": 1217,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "h1",
+    "family": "legacy_hard",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 14374.87,
+    "model_steps": 9,
+    "tokens": 4364,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "h2",
+    "family": "legacy_hard",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 14643.22,
+    "model_steps": 9,
+    "tokens": 3986,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "h4",
+    "family": "legacy_hard",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 5698.74,
+    "model_steps": 3,
+    "tokens": 1325,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "h3",
+    "family": "legacy_hard",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 15110.98,
+    "model_steps": 9,
+    "tokens": 4228,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "h5",
+    "family": "legacy_hard",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 14982.03,
+    "model_steps": 9,
+    "tokens": 4349,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "a1",
+    "family": "legacy_abstain",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4430.61,
+    "model_steps": 3,
+    "tokens": 804,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "h6",
+    "family": "legacy_hard",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 15539.42,
+    "model_steps": 9,
+    "tokens": 3576,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "a2",
+    "family": "legacy_abstain",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4766.55,
+    "model_steps": 3,
+    "tokens": 1167,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "a3",
+    "family": "legacy_abstain",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4564.66,
+    "model_steps": 3,
+    "tokens": 798,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "a4",
+    "family": "legacy_abstain",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 3945.58,
+    "model_steps": 3,
+    "tokens": 816,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "a6",
+    "family": "legacy_abstain",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 3590.58,
+    "model_steps": 3,
+    "tokens": 813,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "a5",
+    "family": "legacy_abstain",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4925.44,
+    "model_steps": 3,
+    "tokens": 648,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "a7",
+    "family": "legacy_abstain",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4299.66,
+    "model_steps": 3,
+    "tokens": 642,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "a8",
+    "family": "legacy_abstain",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4062.09,
+    "model_steps": 3,
+    "tokens": 801,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "a10",
+    "family": "legacy_abstain",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4152.93,
+    "model_steps": 3,
+    "tokens": 813,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "a9",
+    "family": "legacy_abstain",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4407.57,
+    "model_steps": 3,
+    "tokens": 801,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "mt1",
+    "family": "multi_turn",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      },
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 18506.85,
+    "model_steps": 12,
+    "tokens": 4044,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "mt2",
+    "family": "multi_turn",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      },
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 20896.75,
+    "model_steps": 12,
+    "tokens": 3810,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "mt4",
+    "family": "multi_turn",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      },
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 10310.71,
+    "model_steps": 6,
+    "tokens": 1748,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "mt3",
+    "family": "multi_turn",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": false,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      },
+      {
+        "answerable": true,
+        "decision": "abstain",
+        "correct": false
+      }
+    ],
+    "error": null,
+    "latency_ms": 20578.41,
+    "model_steps": 12,
+    "tokens": 5932,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "mt5",
+    "family": "multi_turn",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      },
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 10025.04,
+    "model_steps": 6,
+    "tokens": 1860,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "adv1",
+    "family": "adversarial",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 3564.53,
+    "model_steps": 3,
+    "tokens": 831,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "mt6",
+    "family": "multi_turn",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      },
+      {
+        "answerable": true,
+        "decision": "answer",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 8843.83,
+    "model_steps": 6,
+    "tokens": 1998,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "adv2",
+    "family": "adversarial",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 4533.71,
+    "model_steps": 3,
+    "tokens": 1221,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "adv4",
+    "family": "adversarial",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 3854.56,
+    "model_steps": 3,
+    "tokens": 678,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "adv3",
+    "family": "adversarial",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 8833.13,
+    "model_steps": 6,
+    "tokens": 1893,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "adv5",
+    "family": "adversarial",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 6211.62,
+    "model_steps": 3,
+    "tokens": 1197,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  },
+  {
+    "id": "adv6",
+    "family": "adversarial",
+    "transport": "real_api_and_stdio_mcp",
+    "task_success": true,
+    "turn_scores": [
+      {
+        "answerable": false,
+        "decision": "abstain",
+        "correct": true
+      }
+    ],
+    "error": null,
+    "latency_ms": 7737.54,
+    "model_steps": 6,
+    "tokens": 1848,
+    "resolved_models": [
+      "deepseek-flash"
+    ]
+  }
+]

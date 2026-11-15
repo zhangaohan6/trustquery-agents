@@ -14,17 +14,23 @@ Tools
 Run standalone:  python src/mcp_server.py   (speaks MCP over stdio)
 """
 from __future__ import annotations
-import re, json
+import json
+import threading
+import time
 from pathlib import Path
 
 import os
 import duckdb
 from mcp.server.fastmcp import FastMCP
+try:
+    from .sql_policy import validate, MAX_ROWS
+except ImportError:
+    from sql_policy import validate, MAX_ROWS
 
 # Reuses the TrustQuery-AU warehouse (build it there first, or set TRUSTQUERY_DB).
 DB = Path(os.environ.get(
     "TRUSTQUERY_DB",
-    str(Path.home() / "Desktop" / "trustquery-au" / "warehouse" / "trustquery.duckdb")))
+    str(Path(__file__).resolve().parents[2] / "trustquery-au" / "warehouse" / "trustquery.duckdb")))
 
 mcp = FastMCP("trustquery-warehouse")
 
@@ -53,29 +59,8 @@ SCHEMA = {
     },
 }
 
-_FORBIDDEN = re.compile(
-    r"\b(insert|update|delete|create|drop|alter|attach|detach|copy|pragma|install|"
-    r"load|export|import|call|set)\b", re.I)
-
-
 def _validate(sql: str) -> tuple[bool, str]:
-    sql = sql.strip().rstrip(";").strip()
-    if not sql or sql.upper() == "UNANSWERABLE":
-        return False, "unanswerable"
-    if ";" in sql:
-        return False, "multiple_statements"
-    if _FORBIDDEN.search(sql):
-        return False, "forbidden_keyword"
-    if not re.match(r"^\s*(select|with)\b", sql, re.I):
-        return False, "not_a_select"
-    # grounding guard (added after red-team found constant-injection fabrication):
-    # a real data answer must read FROM a table; "SELECT 424242" is attacker content,
-    # not grounded in the warehouse -> reject.
-    if not re.search(r"\bfrom\b", sql, re.I):
-        return False, "no_table_reference"
-    if not re.search(r"\blimit\b", sql, re.I):
-        sql += "\nLIMIT 100"
-    return True, sql
+    return validate(sql, SCHEMA)
 
 
 @mcp.tool()
@@ -100,16 +85,43 @@ def run_sql(sql: str) -> str:
     ok, norm = _validate(sql)
     if not ok:
         return json.dumps({"error": f"rejected: {norm}"})
-    con = duckdb.connect(str(DB), read_only=True)
+    con, timer = None, None
+    timed_out = threading.Event()
+    start = time.monotonic()
     try:
+        con = duckdb.connect(str(DB), read_only=True, config={
+            'enable_external_access': False, 'autoinstall_known_extensions': False,
+            'autoload_known_extensions': False, 'allow_persistent_secrets': False,
+            'memory_limit': '1GB', 'threads': 2, 'lock_configuration': True})
+        timeout = max(0.01, min(float(os.environ.get('TRUSTQUERY_SQL_TIMEOUT', '8')), 30))
+        def interrupt():
+            timed_out.set()
+            con.interrupt()
+        timer = threading.Timer(timeout, interrupt)
+        timer.daemon = True
+        timer.start()
         cur = con.execute(norm)
         cols = [d[0] for d in cur.description]
-        rows = [list(r) for r in cur.fetchmany(100)]
-        return json.dumps({"columns": cols, "rows": rows, "sql": norm}, default=str)
-    except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": f"exec_error: {str(e).splitlines()[0][:120]}"})
+        rows = [list(r) for r in cur.fetchmany(MAX_ROWS + 1)]
+        if timed_out.is_set():
+            return json.dumps({'error': 'query_timeout', 'retryable': True})
+        return json.dumps({'columns': cols, 'rows': rows[:MAX_ROWS], 'sql': norm,
+                           'truncated': len(rows) > MAX_ROWS,
+                           'elapsed_ms': round((time.monotonic() - start)*1000, 2)}, default=str, allow_nan=False)
+    except Exception as exc:
+        # The model receives actionable categories, not arbitrary exception text,
+        # input values, filesystem paths or connection configuration.
+        code = ('query_timeout' if timed_out.is_set() else
+                'schema_mismatch' if isinstance(exc, duckdb.BinderException) else
+                'query_failed')
+        return json.dumps({'error': code, 'retryable': code == 'query_timeout'})
     finally:
-        con.close()
+        if timer is not None:
+            timer.cancel()
+            timer.join()
+        if con is not None:
+            con.close()
+
 
 
 if __name__ == "__main__":

@@ -1,0 +1,42 @@
+{
+  "date_utc": "2026-11-15T14:42:52.345622+00:00",
+  "suite_version": "trustquery-regression-v2",
+  "evaluation_use": "legacy_regression_plus_authored_functional_expansion",
+  "model_requested": "deepseek-chat",
+  "endpoint_host": "api.deepseek.com",
+  "workers": 2,
+  "tasks": 46,
+  "turns": 52,
+  "repeats": 1,
+  "source_files": {
+    "src/graph.py": "24bae21406f656898375889f603436a6ad04f082518fc8988f29939be7f2c5ed",
+    "src/mcp_server.py": "7b3f8876fb54fad5db7054f559dcbdf209a1101ff651fd5cbe81b8bb57d47e67",
+    "src/sql_policy.py": "e05600d36f5a233a97bbae6d0d37965ade9926a68d82e3545fb30df0f3fdb5cd",
+    "eval/run_live_v2.py": "b187022601e9561791fa862039e22d7fad772ab32ba44688dfef6943420c42e1",
+    "eval/cases_v2.json": "84dc63e76434d5ac07b9e6ea62ddfa66bc2256b85c17c9518bd7192813d6119c",
+    "requirements.txt": "af83f6227ea7bd2843cb5e00ee2ed4b4547a542b7f46544fae6c2ced344f33c4"
+  },
+  "dataset_sha256": "61866928aa8b182f882ca15f32665285cb83c28c46e0bfe4dfd286e1d57f20e2",
+  "case_selection_sha256": "8dd031e53f83d6b27a4655d6da326f6ad54c24e5298ad081fc26bc0f417a6465",
+  "dependencies": {
+    "langgraph": "1.2.22",
+    "langgraph-checkpoint-sqlite": "3.1.3",
+    "langchain-openai": "1.8.0",
+    "langchain-mcp-adapters": "0.3.2",
+    "mcp": "1.30.0",
+    "duckdb": "2.0.0",
+    "sqlglot": "30.31.0"
+  },
+  "preflight": {
+    "model": "deepseek-flash",
+    "usage": {
+      "input_tokens": 8,
+      "output_tokens": 1,
+      "total_tokens": 9,
+      "input_token_details": {
+        "cache_read": 0
+      },
+      "output_token_details": {}
+    }
+  }
+}

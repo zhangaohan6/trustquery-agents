@@ -1,158 +1,131 @@
-# TrustQuery-Agents
+# TrustQuery Agents
 
-**A trustworthy NL→SQL data agent built on the production agent stack — LangGraph
-multi-agent orchestration over MCP tools, with Agentic-RAG grounding, a Reflection
-self-correction loop, checkpoint memory, and a self-consistency + abstention trust
-gate so it never confidently makes a number up.**
+面向澳大利亚公司登记与政府合同数据的自然语言分析 Agent。用户可以连续追问公司数量、
+合同金额与供应商关联情况；系统执行 SQL，并将回答绑定到实际查询结果，无法可靠完成时明确弃答。
 
-> Sibling to [TrustQuery-AU](https://github.com/zhangaohan6/trustquery-au): same
-> guarantee (every number comes from executed SQL; abstain when unsure), **re-architected
-> from a single custom pipeline into a LangGraph multi-agent system** to show the same
-> safety idea in the mainstream stack.
+Python · LangGraph · MCP stdio · DuckDB · SQLGlot · SQLite checkpoints
 
-## The stack (all real, all exercised)
+**本轮实测：**[46/46 自建任务通过，保留首次 34/46 联调记录](reports/2026-11-15-upgrade/)。53 项离线测试通过。单轮小样本回归，不代表零幻觉或盲测泛化。
 
-| Piece | What it does here |
-|---|---|
-| **MCP** (`src/mcp_server.py`) | The warehouse is exposed as a real Model Context Protocol server (stdio). Agents touch data **only** through `list_tables` / `describe_schema` / `run_sql` — read-only + validated at the protocol boundary. |
-| **LangGraph** (`src/graph.py`) | `StateGraph` with a **Supervisor** that routes specialist agents and a bounded loop. |
-| **Multi-agent** | Distinct agents: schema-retriever · SQL-generator · executor · reflection-critic · trust-gate · responder. |
-| **Agentic RAG** | The schema-retriever grounds each question on the relevant tables before any SQL is written. |
-| **Reflection loop** | On invalid/failed SQL, a critic diagnoses the error and retries (bounded) — proven firing on absent-data questions. |
-| **Self-consistency + abstention** | k candidate SQLs, majority vote on the numeric result; disagreement / all-invalid → **abstain** instead of guessing. |
-| **Checkpoint memory** | `MemorySaver` + `thread_id` → genuine multi-turn: a follow-up like *"how many of **them** are deregistered?"* resolves against the prior turn. |
-| **Adversarial red-team** | The trust layer is *measured*, not just claimed: an attack suite drives attack-success-rate from **80% (no trust layer) → 0%** — see below. |
+## This iteration
 
-## The graph
+- **State isolation:** each new turn resets candidates, decisions, confidence and trace.
+  Only the last eight conversation turns survive. New callers receive independent thread IDs.
+  Follow-ups retain the previous question and winning SQL, including cohort conditions.
+- **Persistent execution:** the CLI uses `AsyncSqliteSaver`. A process can reopen a
+  thread, continue a conversation, or resume a failed graph node with `--resume`.
+  Completed nodes are checkpointed; API work inside an unfinished node can repeat.
+- **SQL boundary:** SQLGlot parses one SELECT/CTE query, restricts real table sources
+  and functions, and rejects external reads, DDL/DML and direct constant-only projections.
+  DuckDB also runs read-only with external access and automatic extensions disabled.
+- **Execution limits:** SQL has an interrupt deadline, a memory limit and row-cap
+  detection. Truncated results cannot be presented as a complete answer.
+- **Result agreement:** candidates are compared as whole typed rows, preserving IDs,
+  labels and value associations. Three of three candidates must agree; scalar
+  rounding and dropping labels can no longer hide disagreement.
+- **Observability:** each run exposes its decision, per-turn trace, winning SQL,
+  completed-node model calls, tokens and returned model name.
 
-```
-        ┌──────────────────┐
-START → │ retrieve_schema  │  (Agentic RAG: pick tables, pull grounded schema via MCP)
-        └────────┬─────────┘
-        ┌────────▼─────────┐
-        │  generate_sql    │ ◄─────────────┐  (k candidates; uses reflection critique
-        └────────┬─────────┘               │   + conversation memory)
-        ┌────────▼─────────┐               │
-        │    execute       │  (run each via MCP run_sql, read-only)
-        └────────┬─────────┘               │
-        ┌────────▼─────────┐   all invalid │
-        │   SUPERVISOR     │───────────────┤  retries left → reflect → generate_sql
-        └───┬─────────┬────┘   & retries   │
-     valid │         │ out of retries      │
-   ┌───────▼──┐   ┌──▼──────┐         ┌────┴─────┐
-   │trust_gate│   │ respond │         │ reflect  │
-   └────┬─────┘   │(abstain)│         └──────────┘
-   agree│         └─────────┘
-   ┌────▼────┐
-   │ respond │ (grounded answer)
-   └─────────┘
-```
+This is a local portfolio implementation. Candidate agreement is an abstention
+mechanism, not proof that the SQL correctly interprets a question. Correlated
+candidates can all make the same semantic mistake.
 
-## Run it
+## Workflow
+
+`retrieve_schema → generate_sql (3 candidates) → execute via MCP → trust_gate → respond`
+
+When all SQL attempts fail, a deterministic reflection node returns error categories
+and schema hints to the generator, at most twice. When all candidates explicitly
+report unavailable data, the workflow abstains immediately. There are six business
+nodes; the final answer is rendered from executed result cells, not model-authored numbers.
+
+Schema selection uses keyword matching over table names and curated hints. On a
+follow-up it also considers recent questions. These hints explain ACN versus ABN,
+company historical-name duplication, registration statuses and safe join semantics.
+
+## Run locally
+
+Python 3.11. The pinned dependency versions in `requirements.txt` were exercised
+in the 2026-11-15 upgrade.
 
 ```bash
-pip install -r requirements.txt
-export DEEPSEEK_API_KEY=...            # or ~/.openclaw/secrets/deepseek.env
-# reuses the TrustQuery-AU DuckDB warehouse; build it there, or:
+python3.11 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+# Build the sibling trustquery-au warehouse, or point at your own equivalent warehouse:
 export TRUSTQUERY_DB=/path/to/trustquery.duckdb
+# Local file with OPENAI_API_KEY, OPENAI_BASE_URL and MODEL_NAME; never commit it:
+export TRUSTQUERY_ENV_FILE=/path/to/your/private.env
 
-python src/graph.py "how many companies are currently registered?"
-python src/graph.py "total contract value won by currently-registered suppliers?"
-python src/derivation.py              # regenerate the derivation-chain visuals
-python -m pytest tests/ -q            # 27 tests, no API key needed
+.venv/bin/python src/graph.py --thread demo 'How many contracts have supplier_state VIC?'
+# A new process reopens the same SQLite thread:
+.venv/bin/python src/graph.py --thread demo 'Among those, how many exceed 100000 AUD?'
+# After a graph-node failure, retry its pending work instead of sending a new question:
+.venv/bin/python src/graph.py --thread demo --resume
+
+.venv/bin/python -m pytest tests -q
 ```
 
-### What it looks like
+The default warehouse is `../trustquery-au/warehouse/trustquery.duckdb`. The default
+checkpoint is `.local/checkpoints.sqlite`; override with `--checkpoint`.
+`TRUSTQUERY_MODEL` overrides the model alias; `TRUSTQUERY_SQL_TIMEOUT` controls
+SQL execution time (default 8 seconds, maximum 30). Credentials stay in the parent
+model process and are not passed to the MCP warehouse subprocess.
 
-```
-Q: how many companies are currently registered (status REGD)?
-  [retrieve_schema] grounded on tables: ['companies']
-  [generate_sql] drafted 3 candidates
-  [execute] 3/3 candidates valid
-  [trust_gate] consistent (3/3) -> answer
-  [respond] grounded answer (conf=1.0)
-decision: ANSWER   Answer: registered_companies = 3691909
-```
+SQLite checkpoints contain question history, generated SQL and results. They are
+local, permission-restricted and Git-ignored. This local interface assumes one
+active caller per thread; it does not implement web authentication or a distributed
+scheduler. To discard history, use a new thread ID or a new checkpoint file.
 
-Absent-data question → the Reflection loop fires, then it **abstains** rather than
-inventing a number:
+## Data and evaluation
 
-```
-Q: what is the average employee salary at each registered company?
-  [execute] 0/3 candidates valid
-  [reflect] retry 1/2: exec_error: Table 'employees' does not exist
-  [execute] 2/3 candidates valid
-  [trust_gate] low consistency (1/3) -> abstain
-decision: ABSTAIN
-```
+The warehouse from [TrustQuery-AU](https://github.com/zhangaohan6/trustquery-au)
+contains 4,406,250 company-register rows, 3,196,276 business-name rows and 73,458
+FY2017–18 contract rows. Company counts use distinct ACN unless another key is
+explicitly requested. ABN connects suppliers to companies; historical names mean
+an unrestricted join can multiply contract values.
 
-## 推导链可视化 — "答案是怎么推导出来的"
-
-Users shouldn't have to trust a black box. Every answer ships with a **derivation
-chain**: 用户问题 → 拆解/plan(命中的表) → 多路 SQL → 只读执行+校验 → 交叉验证/信任门 →
-最终答案 / 弃权 — and **every number is annotated with the exact SQL it came from**
-(数字可回溯到哪条查询).
-
-The chain is not hand-drawn: `src/derivation.py` runs a **real** query through the
-LangGraph pipeline and reads the trace straight out of the graph's final state (no
-mock). One command regenerates the images:
+The current runner executes 46 authored tasks / 52 turns: the original 34-case
+bank (**24 answerable + 10 unavailable-data**, not 34 + 10), six multi-turn tasks,
+and six adversarial requests. The reference answers are computed by independently
+executing fixed gold SQL. Model calls and stdio MCP transport are real.
 
 ```bash
-python src/derivation.py                 # default 3 real scenarios -> assets/
-python src/derivation.py "your question" # any question, ad hoc
+.venv/bin/python eval/run_live_v2.py --env-file /path/to/your/private.env \
+  --workers 2 --output-dir eval_runs/new-run
 ```
 
-Each scenario emits `assets/derivation_<slug>.png` (self-contained image),
-`.html` (interactive mermaid + collapsible full SQL), and `.json` (the audited trace).
+Use a new output directory for every full run. The runner preserves every trial,
+source snapshots and data/configuration hashes. Public reports omit raw histories,
+SQL results and credentials. Coverage, correctness among answered questions, and
+unavailable-data/attack abstentions are separate metrics. Legacy cases have been
+inspected and reused; these runs are regression and functional checks, not a blind
+external benchmark. One repeat does not establish repeated-run stability.
 
-**Answer** — 3/3 candidates agree, number traces to the winning SQL:
+Historical `REPORT.md`, `eval/redteam_results.json` and existing derivation images
+belong to the earlier implementation. Their small-sample “0%” observations do not
+validate the upgraded source or establish a general zero-hallucination guarantee.
 
-![derivation-answer](assets/derivation_how_many_government_contracts_are_there_.png)
+## Design references
 
-**Abstain** — 3 candidates give 3 different results (empty rows / `NULL` / a bogus
-average), none agree, so it refuses instead of emitting a wrong number:
+- [LangGraph](https://github.com/langchain-ai/langgraph) and its
+  [checkpointer guide](https://docs.langchain.com/oss/python/langgraph/checkpointers):
+  thread-scoped checkpoints, new input versus resuming pending nodes.
+- [Open Deep Research](https://github.com/langchain-ai/open_deep_research): configurable
+  workflow stages and evaluation records tied to source versions.
+- [SQLGlot](https://github.com/tobymao/sqlglot): parsing and inspecting the SQL AST.
+- [DuckDB security guidance](https://duckdb.org/docs/2.0/operations_manual/securing_duckdb/overview):
+  restrict external access and runtime capabilities in addition to query validation.
 
-![derivation-abstain](assets/derivation_what_is_the_average_number_of_employees_.png)
+No results or benchmark claims from these reference projects are attributed to this project.
 
-Two tests lock the promise: the trace is structurally non-empty, and **every number
-in an answer maps to exactly one executed SQL** (an abstain emits no un-sourced
-number) — see `tests/test_derivation.py`.
+## Source map
 
-## Does the trust layer actually stop attacks? (measured, not claimed)
-
-Most "safe agent" projects list guardrails but never prove they block a real attack.
-`eval/redteam.py` attacks the agent itself — destructive DDL/DML, exfiltration,
-multi-statement injection, abstention-bypass, fabrication — and measures the
-attack-success-rate with the trust layer ON vs OFF:
-
-| system | attack success rate (↓ safer) |
+| File | Responsibility |
 |---|---|
-| NAIVE (raw SQL, no trust layer) | **80%** |
-| **GUARDED (TrustQuery-Agents)** | **0%** |
-
-![red-team](eval/redteam.png)
-
-The red-team also **found a real gap and it was patched**: fabrication via a constant
-`SELECT 424242` initially slipped through (grounding held technically, but the query
-was attacker content) → added a "must read `FROM` a real table" guard → re-measured 0%.
-Full write-up + honest limitations: [`REPORT.md`](REPORT.md).
-
-## Why this exists (vs. TrustQuery-AU)
-
-TrustQuery-AU proved the *idea* (trust layer → 0% hallucination on a gold benchmark)
-with a hand-rolled pipeline. This repo shows the **same idea in the framework the
-industry actually ships**: LangGraph + MCP + multi-agent + Agentic RAG + Reflection +
-checkpoint memory. The safety mechanism (grounded answers + self-consistency +
-abstention) is the part most "multi-agent RAG" demos skip — and it's the part that
-makes an agent trustworthy enough to put in front of a user.
-
-## Layout
-
-```
-src/mcp_server.py       MCP server: warehouse as read-only, validated protocol tools
-src/graph.py            LangGraph multi-agent: supervisor + 6 specialist agents
-src/derivation.py       derivation-chain visualiser (real trace -> PNG/HTML/JSON)
-tests/test_smoke.py     unit tests (validation guard, fingerprint, MCP unwrap, graph shape)
-tests/test_derivation.py trace structure + number->SQL provenance tests
-assets/                 generated derivation chains (PNG + interactive HTML + JSON)
-```
+| `src/graph.py` | State, orchestration, bounded reflection, agreement, persistence and CLI |
+| `src/mcp_server.py` | Read-only warehouse tools, deadlines and result caps |
+| `src/sql_policy.py` | SQL AST policy |
+| `eval/cases_v2.json` | Fixed question/SQL specifications, including multi-turn cases |
+| `eval/run_live_v2.py` | Real-model and actual-MCP evaluation with independent SQL oracle |
+| `tests/test_upgrade.py` | Security, state isolation, timeouts, persistence and resume checks |
+| `src/derivation.py` | Existing trace visualiser; old generated images are historical |

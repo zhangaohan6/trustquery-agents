@@ -4,3 +4,9 @@ __pycache__/
 *.duckdb
 .pytest_cache/
 .venv/
+.local/
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+eval_runs/

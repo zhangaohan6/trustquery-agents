@@ -1,0 +1,12 @@
+{
+  "phase": "resumed",
+  "transport": "real_api_and_stdio_mcp",
+  "decision": "answer",
+  "oracle_match": true,
+  "completed_model_calls_before": 3,
+  "completed_model_calls_after": 3,
+  "completed_generate_node_repeated": false,
+  "resolved_models": [
+    "deepseek-flash"
+  ]
+}

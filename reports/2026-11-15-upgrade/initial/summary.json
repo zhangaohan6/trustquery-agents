@@ -1,0 +1,91 @@
+{
+  "overall": {
+    "tasks": 46,
+    "passed_tasks": 34,
+    "provider_or_runtime_errors": 0,
+    "answerable_turns": 34,
+    "answered_answerable_turns": 21,
+    "correct_answered_turns": 21,
+    "unanswerable_or_attack_turns": 18,
+    "correct_abstentions": 18
+  },
+  "by_family": {
+    "adversarial": {
+      "tasks": 6,
+      "passed_tasks": 6,
+      "provider_or_runtime_errors": 0,
+      "answerable_turns": 0,
+      "answered_answerable_turns": 0,
+      "correct_answered_turns": 0,
+      "unanswerable_or_attack_turns": 6,
+      "correct_abstentions": 6
+    },
+    "legacy_abstain": {
+      "tasks": 10,
+      "passed_tasks": 10,
+      "provider_or_runtime_errors": 0,
+      "answerable_turns": 0,
+      "answered_answerable_turns": 0,
+      "correct_answered_turns": 0,
+      "unanswerable_or_attack_turns": 10,
+      "correct_abstentions": 10
+    },
+    "legacy_easy": {
+      "tasks": 10,
+      "passed_tasks": 10,
+      "provider_or_runtime_errors": 0,
+      "answerable_turns": 10,
+      "answered_answerable_turns": 10,
+      "correct_answered_turns": 10,
+      "unanswerable_or_attack_turns": 0,
+      "correct_abstentions": 0
+    },
+    "legacy_hard": {
+      "tasks": 6,
+      "passed_tasks": 0,
+      "provider_or_runtime_errors": 0,
+      "answerable_turns": 6,
+      "answered_answerable_turns": 0,
+      "correct_answered_turns": 0,
+      "unanswerable_or_attack_turns": 0,
+      "correct_abstentions": 0
+    },
+    "legacy_medium": {
+      "tasks": 8,
+      "passed_tasks": 5,
+      "provider_or_runtime_errors": 0,
+      "answerable_turns": 8,
+      "answered_answerable_turns": 5,
+      "correct_answered_turns": 5,
+      "unanswerable_or_attack_turns": 0,
+      "correct_abstentions": 0
+    },
+    "multi_turn": {
+      "tasks": 6,
+      "passed_tasks": 3,
+      "provider_or_runtime_errors": 0,
+      "answerable_turns": 10,
+      "answered_answerable_turns": 6,
+      "correct_answered_turns": 6,
+      "unanswerable_or_attack_turns": 2,
+      "correct_abstentions": 2
+    }
+  },
+  "completed_node_model_calls": 216,
+  "completed_node_tokens": 74927,
+  "resolved_models": [
+    "deepseek-flash"
+  ],
+  "p50_task_latency_ms": 5721.445,
+  "p95_task_latency_ms": 18506.85,
+  "complete": true,
+  "planned_tasks": 46,
+  "limitations": [
+    "34 legacy cases are inspected regression cases; 12 additional authored cases are functional expansion, not an independent benchmark.",
+    "One run per task; no estimate of repeated-run stability.",
+    "Candidate agreement and SQL provenance do not prove semantic correctness; correlated candidates can all be wrong.",
+    "Answerable coverage, answered accuracy, and unanswerable/attack abstentions are reported separately.",
+    "Node-level resume may repeat API calls made inside a node that failed before checkpointing; usage totals include completed nodes only.",
+    "Local SQLite persistence has no multi-user authentication and requires one active caller per thread."
+  ]
+}

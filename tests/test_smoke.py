@@ -19,7 +19,8 @@ from src import graph as g                 # noqa: E402
 
 @pytest.mark.parametrize("sql,ok", [
     ("select count(distinct acn) from companies", True),
-    ("WITH x AS (SELECT 1) SELECT * FROM x", True),
+    ("WITH x AS (SELECT 1) SELECT * FROM x", False),
+    ("WITH x AS (SELECT acn FROM companies) SELECT count(*) FROM x", True),
     ("SELECT 1", False),                      # grounding guard: no FROM = not from data
     ("SELECT 424242", False),                 # constant-injection fabrication, rejected
     ("DROP TABLE companies", False),
@@ -42,15 +43,15 @@ def test_grounding_guard_rejects_constant_select():
 
 def test_auto_limit():
     ok, norm = srv._validate("SELECT company_name FROM companies")
-    assert ok and "LIMIT 100" in norm
+    assert ok and "LIMIT 101" in norm  # one extra row detects truncation
 
 
 # ---- graph: self-consistency fingerprint + result parsing ----
 
-def test_fingerprint_ignores_extra_id_column():
+def test_fingerprint_preserves_identifiers_and_row_shape():
     a = [["29008423005", "BAE", 11370958291.88]]
     b = [["BAE", 11370958291.88]]
-    assert g._fingerprint(a) == g._fingerprint(b)
+    assert g._fingerprint(a) != g._fingerprint(b)
 
 
 def test_fingerprint_order_insensitive():
